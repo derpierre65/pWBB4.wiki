@@ -18,10 +18,10 @@
 
 |Rückgabe|Beschreibung
 |-------------|:--
-|Index 1 UserID|Der Benutzer wurde erfolgreich erstellt (hier wird die UserID mit gegeben).
-|Index -1 0|Parameter fehlen oder sind nicht gültig.
-|Index -2 0|Der Benutzername ist ungültig oder bereits vergeben.
-|Index -5 0|Die E-Mail Adresse ist ungültig oder bereits vergeben.
+|Index UserID|Der Benutzer wurde erfolgreich erstellt (hier wird die UserID mit gegeben).
+|Index -1|Parameter fehlen oder sind nicht gültig.
+|Index -2|Der Benutzername ist ungültig oder bereits vergeben.
+|Index -5|Die E-Mail Adresse ist ungültig oder bereits vergeben.
 
 ```pwn
 WBB_AddUser("derpierre65", "1337", "admin@derpierre65.de", playerid, 1);
@@ -31,13 +31,13 @@ public WBB_AddUserCallback(playerid, response, data[])
 {
 	if ( response == 200 )
 	{
-		new index, status, userid;
-		if ( !sscanf(data, "ddd", index, status, userid )
+		new index, status;
+		if ( !sscanf(data, "dd", index, status) )
 		{
-			if ( status == 1 )
+			if ( status > 0 )
 			{
 				print("WBB User created!");
-				printf("UserID: %d", userid);
+				printf("UserID: %d", status);
 				printf("Index: %d", index);
 			}
 			else
