@@ -1,5 +1,5 @@
 ##### Beschreibung:
-`WBB_RemoveFromGroups` Entfernt einen Benutzer von einer oder mehreren WBB4 Gruppen.
+`WBB_RemoveFromGroups` Entfernt einen Benutzer aus einer oder mehreren WBB4 Gruppen.
 
 ##### Parameter:
 
