@@ -1,1 +1,0 @@
-Hier sind alle Befehle aufgelistet, mit Beispielanwendungen und Erklärungen zu dieser Include.
