@@ -10,9 +10,9 @@
 |Username[]|Benutzername vom Benutzer.
 |Password[]|Passwort vom Benutzer.
 |Email[]|E-Mail vom Benutzer.
-|playerid|(optional) Spielerid der den Benutzer erstellt hat.
+|playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
-|callback[]|(optional) Der Callback der aufgerufen wird.
+|callback[]|(optional) Die Funktion die aufgerufen werden soll.
 
 ##### Rückgabe:
 
