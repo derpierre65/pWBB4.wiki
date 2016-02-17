@@ -48,3 +48,7 @@ public WBB_AddUserCallback(playerid, response, data[])
 	}
 }
 ```
+
+### Verwandte Funktionen
+
+[[WBB_CheckPassword]]: Überprüft ein Passwort mit der ID von einem WBB4 Benutzer.
