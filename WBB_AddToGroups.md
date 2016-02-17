@@ -8,7 +8,7 @@
 |Parameter|Beschreibung
 |-------------|:--
 |UserID|ID vom WBB4 Benutzer.
-|GroupIDs[]|ID einer Gruppe oder mehreren Gruppen die der Benutzer erhalten soll (ID,ID,ID oder ID).
+|GroupIDs[]|ID einer oder mehreren Gruppen die der Benutzer erhalten soll (ID,ID,ID oder ID).
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
 |callback[]|(optional) Die Funktion die aufgerufen werden soll.
@@ -17,9 +17,9 @@
 
 |Rückgabe|Beschreibung
 |-------------|:--
-|Index 1|Der Benutzer wurde erfolgreich zur Gruppe oder den Gruppen hinzugefügt.
+|Index 1|Der Benutzer wurde erfolgreich einer oder mehreren Gruppen hinzugefügt.
 |Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht zur Gruppe oder den Gruppen hinzugefügt werden.
+|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht einer oder mehreren Gruppen hinzugefügt werden.
 |Index -10|Der Benutzer mit der ID existiert nicht oder die ID ist ungültig.
 
 ```pwn
@@ -42,7 +42,7 @@ public WBB_AddToGroupsCallback(playerid, response, data[])
 				}
 				else
 				{
-					print("Der Benutzer wurde zur Gruppe 1 hinzugefügt.");
+					print("Der Benutzer wurde der Gruppe 1 hinzugefügt.");
 				}
 			}
 		}
@@ -52,4 +52,4 @@ public WBB_AddToGroupsCallback(playerid, response, data[])
 
 ### Verwandte Funktionen
 
-[[WBB_RemoveFromGroups]]: Entfernt einen Benutzer von einer oder mehreren WBB4 Gruppen.
+[[WBB_RemoveFromGroups]]: Entfernt einen Benutzer aus einer oder mehreren WBB4 Gruppen.
