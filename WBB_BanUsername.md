@@ -49,6 +49,6 @@ public WBB_BanUsernameCallback(playerid, response, data[])
 
 ### Verwandte Funktionen
 
-[[WBB_BanUserID]]: Sperrt einen Benutzer über die Benutzer ID.
-[[WBB_UnBanUserID]]: Entsperrt einen Benutzer über die Benutzer ID.
+[[WBB_BanUserID]]: Sperrt einen Benutzer über die Benutzer ID.<br />
+[[WBB_UnBanUserID]]: Entsperrt einen Benutzer über die Benutzer ID.<br />
 [[WBB_UnBanUsername]]: Entsperrt einen Benutzer über den Benutzernamen.
