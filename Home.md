@@ -1,1 +1,1 @@
-Welcome to the pWBB4 wiki!
+Hier sind alle Befehle aufgelistet, mit Beispielanwendungen und Erklärungen zu dieser Include.
