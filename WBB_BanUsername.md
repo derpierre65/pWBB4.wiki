@@ -21,7 +21,7 @@
 |Index 1|Der Benutzer wurde erfolgreich gesperrt.
 |Index -1|Parameter fehlen oder sind nicht gültig.
 |Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht gesperrt werden
-|Index -10|Der Benutzer mit der ID existiert nicht oder die ID ist ungültig.
+|Index -10|Ein Benutzer mit dem Namen existiert nicht.
 
 ```pwn
 WBB_BanUsername("derpierre65", "1337", 1337, playerid, 1);
