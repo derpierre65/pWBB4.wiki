@@ -4,3 +4,26 @@ Alle Funktionen sind hier im Wiki aufgelistet und genau dokumentiert.
 
 
 Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation wird für diesen Funktionsbereich nicht benötigt.
+
+##### WBB4 Funktionen
+<br />
+[[WBB_AddUser]]<br />
+[[WBB_CheckPassword]]<br />
+[[WBB_AddToGroups]]<br />
+[[WBB_RemoveFromGroups]]<br />
+[[WBB_BanUsername]]<br />
+[[WBB_BanUserID]]<br />
+[[WBB_UnBanUsername]]<br />
+[[WBB_UnBanUserID]]<br />
+[[WBB_EnableUsername]]<br />
+[[WBB_EnableUserID]]<br />
+[[WBB_EnableSignatureUsername]]<br />
+[[WBB_EnableSignatureUserID]]<br />
+[[WBB_EnableAvatarUsername]]<br />
+[[WBB_EnableAvatarUserID]]<br />
+[[WBB_DisableUsername]]<br />
+[[WBB_DisableUserID]]<br />
+[[WBB_DisableSignatureUsername]]<br />
+[[WBB_DisableSignatureUserID]]<br />
+[[WBB_DisableAvatarUsername]]<br />
+[[WBB_DisableAvatarUserID]]<br />
