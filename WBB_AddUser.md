@@ -48,7 +48,3 @@ public WBB_AddUserCallback(playerid, response, data[])
 	}
 }
 ```
-
-### Verwandte Funktionen
-
-coming soon
