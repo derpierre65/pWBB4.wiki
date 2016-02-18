@@ -20,7 +20,7 @@
 |-------------|:--
 |Index 1|Der Benutzer wurde erfolgreich gesperrt.
 |Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht gesperrt werden
+|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht gesperrt werden.
 |Index -10|Ein Benutzer mit der ID existiert nicht oder die ID ist ungültig.
 
 ```pwn
