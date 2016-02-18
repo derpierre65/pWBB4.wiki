@@ -17,10 +17,10 @@
 
 |Rückgabe|Beschreibung
 |-------------|:--
-|Index 1|Der Benutzer wurde erfolgreich einer oder mehreren Gruppen hinzugefügt.
+|Index 1|Die Aktion wurde erfolgreich ausgeführt.
 |Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht einer oder mehreren Gruppen hinzugefügt werden.
-|Index -10|Der Benutzer mit der ID existiert nicht oder die ID ist ungültig.
+|Index -4|Es ist ein Fehler aufgetreten und die Aktion konnte nicht ausgeführt werden.
+|Index -10|Ein Benutzer mit diesen Angaben existiert nicht.
 
 ```pwn
 WBB_AddToGroups(1, "1,2,3", playerid, 1);
