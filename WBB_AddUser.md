@@ -1,5 +1,5 @@
 ##### Beschreibung:
-`WBB_AddUser` fügt ein neuen Benutzer zum WBB4 hinzu.
+`WBB_AddUser` fügt ein neuen WBB4 Benutzer hinzu.
 
 ##### Parameter:
 
@@ -7,7 +7,7 @@
 
 |Parameter|Beschreibung
 |-------------|:--
-|Username[]|Benutzername vom Benutzer.
+|Username[]|Benutzername vom WBB4 Benutzer.
 |Password[]|Passwort vom Benutzer.
 |Email[]|E-Mail vom Benutzer.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
@@ -18,7 +18,7 @@
 
 |Rückgabe|Beschreibung
 |-------------|:--
-|Index UserID|Der Benutzer wurde erfolgreich erstellt (hier wird die UserID mit gegeben).
+|Index UserID|Die Aktion wurde erfolgreich ausgeführt (hier wird die UserID mit gegeben).
 |Index -1|Parameter fehlen oder sind nicht gültig.
 |Index -2|Der Benutzername ist ungültig oder bereits vergeben.
 |Index -5|Die E-Mail Adresse ist ungültig oder bereits vergeben.
@@ -36,13 +36,13 @@ public WBB_AddUserCallback(playerid, response, data[])
 		{
 			if ( status > 0 )
 			{
-				print("WBB User created!");
+				print("WBB Benutzer erfolgreich erstellt!");
 				printf("UserID: %d", status);
 				printf("Index: %d", index);
 			}
 			else
 			{
-				print("WBB_AddUser failed!");
+				print("WBB_AddUser fehlgeschlagen!");
 			}
 		}
 	}
@@ -51,4 +51,4 @@ public WBB_AddUserCallback(playerid, response, data[])
 
 ### Verwandte Funktionen
 
-[[WBB_CheckPassword]]: Überprüft ein Passwort mit der ID von einem WBB4 Benutzer.
+[[WBB_CheckPassword]]: Überprüft das Passwort mit der ID von einem WBB4 Benutzer.
