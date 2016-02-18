@@ -17,9 +17,9 @@
 
 |Rückgabe|Beschreibung
 |-------------|:--
-|Index 1|Die Passwörter stimmen überein.
+|Index 1|Die Aktion wurde erfolgreich ausgeführt.
 |Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -10|Der Benutzer mit der ID existiert nicht oder die ID ist ungültig.
+|Index -10|Ein Benutzer mit diesen Angaben wurde nicht gefunden.
 
 ```pwn
 WBB_CheckPassword(1, "1337", playerid, 2);
@@ -50,4 +50,4 @@ public WBB_CheckPasswordCallback(playerid, response, data[])
 
 ### Verwandte Funktionen
 
-[[WBB_AddUser]]: Erstellt ein neuen Benutzer im WBB4.
+[[WBB_AddUser]]: Fügt ein neuen WBB4 Benutzer hinzu.
