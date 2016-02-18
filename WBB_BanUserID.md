@@ -7,7 +7,7 @@
 
 |Parameter|Beschreibung
 |-------------|:--
-|UserID|ID vom Benutzer der gesperrt werden soll.
+|UserID|Die ID vom WBB4 Benutzer.
 |Reason[]|Der Grund der Sperrung.
 |BanTime|Die Zeit der Sperrung in Sekunden.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
@@ -18,10 +18,10 @@
 
 |Rückgabe|Beschreibung
 |-------------|:--
-|Index 1|Der Benutzer wurde erfolgreich gesperrt.
+|Index 1|Die Aktion wurde erfolgreich ausgeführt.
 |Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht gesperrt werden.
-|Index -10|Ein Benutzer mit der ID existiert nicht oder die ID ist ungültig.
+|Index -4|Es ist ein Fehler aufgetreten und die Aktion konnte nicht ausgeführt werden.
+|Index -10|Ein Benutzer mit diesen Angaben existiert nicht.
 
 ```pwn
 WBB_BanUserID(1, "1337", 1337, playerid, 1);
