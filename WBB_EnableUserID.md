@@ -7,7 +7,7 @@
 
 |Parameter|Beschreibung
 |-------------|:--
-|UserID|ID vom Benutzer der aktiviert werden soll.
+|UserID|Die ID vom WBB4 Benutzer.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
 |callback[]|(optional) Die Funktion die aufgerufen werden soll.
@@ -16,10 +16,10 @@
 
 |Rückgabe|Beschreibung
 |-------------|:--
-|Index 1|Der Benutzer wurde erfolgreich aktiviert.
+|Index 1|Die Aktion wurde erfolgreich ausgeführt.
 |Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht aktiviert werden.
-|Index -10|Ein Benutzer mit der ID existiert nicht oder die ID ist ungültig.
+|Index -4|Es ist ein Fehler aufgetreten und die Aktion konnte nicht ausgeführt werden.
+|Index -10|Ein Benutzer mit diesen Angaben existiert nicht.
 
 ```pwn
 WBB_EnableUserID(1, playerid, 1);
