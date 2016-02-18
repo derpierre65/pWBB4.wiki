@@ -5,8 +5,12 @@ Alle Funktionen sind hier im Wiki aufgelistet und genau dokumentiert.
 
 Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation wird für diesen Funktionsbereich nicht benötigt.
 
+##### PHP Funktionen
+
+[[PHP_Hash]]<br />
+[[PHP_Email]]
+
 ##### WBB4 Funktionen
-<br />
 [[WBB_AddUser]]<br />
 [[WBB_CheckPassword]]<br />
 [[WBB_AddToGroups]]<br />
