@@ -1,0 +1,59 @@
+##### Beschreibung:
+`WBB_EnableUserID` aktiviert ein Benutzer über die Benutzer ID.
+
+##### Parameter:
+
+`WBB_EnableUserID(UserID, playerid = -1, index = 0, callback[] = "WBB_EnableUserIDCallback")`
+
+|Parameter|Beschreibung
+|-------------|:--
+|UserID|ID vom Benutzer der aktiviert werden soll.
+|playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
+|index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
+|callback[]|(optional) Die Funktion die aufgerufen werden soll.
+
+##### Rückgabe:
+
+|Rückgabe|Beschreibung
+|-------------|:--
+|Index 1|Der Benutzer wurde erfolgreich aktiviert.
+|Index -1|Parameter fehlen oder sind nicht gültig.
+|Index -4|Es ist ein Fehler aufgetreten und der Benutzer konnte nicht aktiviert werden.
+|Index -10|Ein Benutzer mit der ID existiert nicht oder die ID ist ungültig.
+
+```pwn
+WBB_EnableUserID(1, playerid, 1);
+
+forward WBB_EnableUserIDCallback(playerid, response, data[]);
+public WBB_EnableUserIDCallback(playerid, response, data[])
+{
+	if ( response == 200 )
+	{
+		new index, status;
+		if ( !sscanf(data, "dd", index, status) )
+		{
+			if ( status == 1 )
+			{
+				if ( index == 1 )
+				{
+					SendClientMessage(playerid, -1, "Benutzer wurde aktiviert.");
+				}
+			}
+		}
+	}
+}
+```
+
+### Verwandte Funktionen
+
+[[WBB_EnableUsername]]: Aktiviert ein Benutzer über den Benutzernamen.<br />
+[[WBB_EnableSignatureUsername]]: Aktiviert die Signatur eines Benutzers über den Benutzernamen.<br />
+[[WBB_EnableSignatureUserID]]: Aktiviert die Signatur eines Benutzers über die Benutzer ID.<br />
+[[WBB_EnableAvatarUsername]]: Aktiviert den Avatar eines Benutzers über den Benutzernamen.<br />
+[[WBB_EnableAvatarUserID]]: Aktiviert den Avatar eines Benutzers über die Benutzer ID.<br />
+[[WBB_DisableUsername]]: Deaktiviert ein Benutzer über die Benutzer ID.<br />
+[[WBB_DisableUserID]]: Deaktiviert ein Benutzer über den Benutzernamen.<br />
+[[WBB_DisableSignatureUsername]]: Deaktiviert die Signatur eines Benutzers über den Benutzernamen.<br />
+[[WBB_DisableSignatureUserID]]: Deaktiviert die Signatur eines Benutzers über die Benutzer ID.<br />
+[[WBB_DisableAvatarUsername]]: Deaktiviert den Avatar eines Benutzers über den Benutzernamen.<br />
+[[WBB_DisableAvatarUserID]]: Deaktiviert den Avatar eines Benutzers über die Benutzer ID.
