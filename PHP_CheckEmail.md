@@ -19,6 +19,7 @@
 ```pwn
 PHP_CheckEmail("hallo@test.de");
 PHP_CheckEmail("hallo");
+
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
     if ( action == pWBB4_ACTION_PHPCHECKEMAIL )
