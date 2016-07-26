@@ -1,7 +1,11 @@
-##### Beschreibung:
+##### Beschreibung
 `WBB_AddToGroups` fügt einen Benutzer einer oder mehreren WBB4 Gruppen hinzu.
 
-##### Parameter:
+##### Aktions ID
+
+`pWBB4_ACTION_WBBADDTOGROUPS` oder `5`
+
+##### Parameter
 
 `WBB_AddToGroups(UserID, GroupIDs[], playerid = -1, index = 0)`
 
@@ -12,7 +16,7 @@
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
 
-##### Rückgabe:
+##### Rückgabe
 
 |Status|Response|Beschreibung
 |---|---|---
