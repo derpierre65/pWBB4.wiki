@@ -12,26 +12,27 @@
 
 ##### Rückgabe
 
-|Status|Beschreibung
-|-------------|:--
-|1|Erfolgreich (response ist der hash).
-|-1|Ungültiger Algorithmus.
+|Status|Response|Beschreibung
+|---|---|---|
+|1|Hash|Der Hash vom String.
+|0|null|Der Algorithmus ist ungültig.
 
 ```pwn
 PHP_Hash("1337", "sha256");
 
-forward pWBB4_Callback(action, index, status, response[]);
-public pWBB4_Callback(action, index, status, response[]) {
+forward pWBB4_Callback(action, index, playerid, status, response[]);
+public pWBB4_Callback(action, index, playerid, status, response[])
+{
 	if ( action == pWBB4_ACTION_PHPHASH )
 	{
-	    if ( status == 200 )
-	    {
-	        printf("Der Hash für 'derpierre65' ist: %s", response);
-	    }
-	    else
-	    {
-	        printf("Leider wurde ein falscher Algorithmus verwendet :(");
-	    }
+		if ( status == 1 )
+		{
+			printf("Der Hash für 'derpierre65' ist: %s", response);
+		}
+		else
+		{
+			printf("Leider wurde ein falscher Algorithmus verwendet :(");
+		}
 	}
 	return 1;
 }
