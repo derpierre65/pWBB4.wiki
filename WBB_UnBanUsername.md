@@ -1,51 +1,46 @@
-##### Beschreibung:
-`WBB_UnBanUsername` entsperrt einen Benutzer über den Benutzernamen.
+##### Beschreibung
+`WBB_UnbanUsername` entsperrt einen Benutzer über die Benutzer ID.
 
-##### Parameter:
+##### Aktions ID
 
-`WBB_UnBanUsername(Username[], playerid = -1, index = 0, callback[] = "WBB_UnBanUsernameCallback")`
+`pWBB4_ACTION_WBBUNBANUSERNAME` oder `9`.
+
+##### Parameter
+
+`WBB_UnbanUsername(Username[], playerid = -1, index = 0)`
 
 |Parameter|Beschreibung
 |-------------|:--
-|Username[]|Benutzername vom WBB4 Benutzer.
+|Username[]|Name des WBB4 Benutzers.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
-|callback[]|(optional) Die Funktion die aufgerufen werden soll.
 
-##### Rückgabe:
+##### Rückgabe
 
-|Rückgabe|Beschreibung
-|-------------|:--
-|Index 1|Die Aktion wurde erfolgreich ausgeführt.
-|Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und die Aktion konnte nicht ausgeführt werden.
-|Index -10|Ein Benutzer mit diesen Angaben existiert nicht.
+|Status|Response|Beschreibung
+|---|---|---
+|1|null|Der Benutzer wurde entsperrt.
+|-1|null|Der Benutzer existiert nicht.
+|-2|null|Es ist ein Fehler aufgetreten.
+
+##### Beispiel
 
 ```pwn
-WBB_UnBanUsername("derpierre65", playerid, 1);
+WBB_UnbanUsername(1337, playerid, 1);
 
-forward WBB_UnBanUsernameCallback(playerid, response, data[]);
-public WBB_UnBanUsernameCallback(playerid, response, data[])
-{
-	if ( response == 200 )
+forward pWBB4_Callback(action, index, playerid, status, response[]);
+public pWBB4_Callback(action, index, playerid, status, response[]) {
+	if ( action == pWBB4_ACTION_WBBUNBANUSERNAME )
 	{
-		new index, status;
-		if ( !sscanf(data, "dd", index, status) )
+	    if ( status == 1 )
+	    {
+		    print("Unbanned!");
+	    }
+	    else
 		{
-			if ( status == 1 )
-			{
-				if ( index == 1 )
-				{
-					SendClientMessage(playerid, -1, "Der Spieler wurde entsperrt.");
-				}
-			}
-		}
+		    printf("Upps: %d!", status);
+	    }
 	}
+	return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[WBB_BanUserID]]: Sperrt einen Benutzer über die Benutzer ID.<br />
-[[WBB_UnBanUserID]]: Entsperrt einen Benutzer über die Benutzer ID.<br />
-[[WBB_BanUsername]]: Sperrt einen Benutzer über den Benutzernamen.
