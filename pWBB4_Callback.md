@@ -1,6 +1,7 @@
 ##### Beschreibung
 `pWBB4_Callback` ist der Grundcallback von pWBB4 und ist für alle Funktionen zuständig.
-Dieser Callback Name darf nicht verändert werden.
+<table><tbody><tr><td align="center"><br /><img src="http://icons.iconarchive.com/icons/pixelmixer/basic/32/warning-icon.png">
+<p><strong>Hinweis</strong></p></td><td><span>Dieser Callback Name darf nicht verändert werden.</span></td></tr></tbody></table>
 
 ##### Parameter
 
