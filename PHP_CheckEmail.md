@@ -36,7 +36,3 @@ public pWBB4_Callback(action, index, playerid, status, response[]) {
         return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[PHP_Hash]]: Führt den PHP Befehl [hash](http://php.net/manual/de/function.hash.php) aus.
