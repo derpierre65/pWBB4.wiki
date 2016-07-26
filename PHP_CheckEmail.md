@@ -3,7 +3,7 @@
 
 ##### Aktions ID
 
-`pWBB4_ACTION_PHPCHECKEMAIL` oder `2`
+`pWBB4_ACTION_PHPCHECKEMAIL` oder `2`.
 
 ##### Parameter
 
