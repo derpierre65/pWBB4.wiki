@@ -1,54 +1,49 @@
-##### Beschreibung:
+##### Beschreibung
 `WBB_BanUserID` sperrt einen Benutzer über die Benutzer ID.
 
-##### Parameter:
+##### Aktions ID
 
-`WBB_BanUserID(UserID, Reason[] = "", BanTime = 0, playerid = -1, index = 0, callback[] = "WBB_BanUserIDCallback")`
+`pWBB4_ACTION_WBBBANUSERID` oder `8`
+
+##### Parameter
+
+`WBB_BanUserID(UserID, Reason[] = "", BanTime = 0, playerid = -1, index = 0)`
 
 |Parameter|Beschreibung
 |-------------|:--
-|UserID|Die ID vom WBB4 Benutzer.
-|Reason[]|Der Grund der Sperrung.
-|BanTime|Die Zeit der Sperrung in Sekunden.
+|UserID|ID vom WBB4 Benutzer.
+|Reason[]|(optional) Der Grund der Sperrung.
+|BanTime|(optional) Die Zeit der Sperrung in Sekunden.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
-|callback[]|(optional) Die Funktion die aufgerufen werden soll.
 
-##### Rückgabe:
+##### Rückgabe
 
-|Rückgabe|Beschreibung
-|-------------|:--
-|Index 1|Die Aktion wurde erfolgreich ausgeführt.
-|Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und die Aktion konnte nicht ausgeführt werden.
-|Index -10|Ein Benutzer mit diesen Angaben existiert nicht.
+|Status|Response|Beschreibung
+|---|---|---
+|1|null|Der Benutzer wurde gesperrt.
+|-1|null|Der Benutzer existiert nicht.
+|-2|null|Es ist ein Fehler aufgetreten.
+
+##### Beispiel
 
 ```pwn
-WBB_BanUserID(1, "1337", 1337, playerid, 1);
+WBB_BanUserID(1, "33", 7, playerid, 1);
 
-forward WBB_BanUserIDCallback(playerid, response, data[]);
-public WBB_BanUserIDCallback(playerid, response, data[])
-{
-	if ( response == 200 )
+forward pWBB4_Callback(action, index, playerid, status, response[]);
+public pWBB4_Callback(action, index, playerid, status, response[]) {
+	if ( action == pWBB4_ACTION_WBBBANUSERID )
 	{
-		new index, status;
-		if ( !sscanf(data, "dd", index, status) )
+	    if ( status == 1 )
+	    {
+		    SendClientMessage(playerid, -1, "Banned!");
+	        Kick(playerid);
+	    }
+	    else
 		{
-			if ( status == 1 )
-			{
-				if ( index == 1 )
-				{
-					SendClientMessage(playerid, -1, "Du wurdest gesperrt.");
-					Kick(playerid);
-				}
-			}
-		}
+		    printf("Upps: %d!", status);
+	    }
 	}
+	return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[WBB_BanUsername]]: Sperrt einen Benutzer über den Benutzernamen.<br />
-[[WBB_UnBanUserID]]: Entsperrt einen Benutzer über die Benutzer ID.<br />
-[[WBB_UnBanUsername]]: Entsperrt einen Benutzer über den Benutzernamen.
