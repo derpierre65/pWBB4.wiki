@@ -1,7 +1,11 @@
-##### Beschreibung:
+##### Beschreibung
 `WBB_AddUser` fügt ein neuen WBB4 Benutzer hinzu.
 
-##### Parameter:
+##### Aktions ID
+
+`pWBB4_ACTION_WBBADDUSER` oder `3`.
+
+##### Parameter
 
 `WBB_AddUser(Username[], Password[], Email[], playerid = -1, index = 0)`
 
@@ -23,6 +27,8 @@
 |-3|Password[]|Das Passwort ist nicht sicher genug.
 |-4|Email[]|Die E-Mail Adresse ist ungültig.
 |-5|Email[]|Die E-Mail Adresse ist bereits vergeben.
+
+##### Beispiel
 
 ```pwn
 WBB_AddUser("derpierre65", "1337", "admin@derpierre65.de", playerid, 1);
