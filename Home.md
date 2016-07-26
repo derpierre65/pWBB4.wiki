@@ -21,8 +21,8 @@ Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation
 [[WBB_RemoveFromGroups]]<br />
 [[WBB_BanUsername]]<br />
 [[WBB_BanUserID]]<br />
-[[WBB_UnBanUsername]]<br />
-[[WBB_UnBanUserID]]<br />
+[[WBB_UnbanUsername]]<br />
+[[WBB_UnbanUserID]]<br />
 [[WBB_EnableUsername]]<br />
 [[WBB_EnableUserID]]<br />
 [[WBB_DisableUsername]]<br />
