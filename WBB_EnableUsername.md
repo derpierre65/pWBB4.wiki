@@ -29,7 +29,7 @@ WBB_EnableUsername("derpierre65", playerid, 1);
 
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
-	if ( action == pWBB4_ACTION_WBBBENABLEUSERNAME )
+	if ( action == pWBB4_ACTION_WBBENABLEUSERNAME )
 	{
 	    if ( status == 1 )
 	    {
