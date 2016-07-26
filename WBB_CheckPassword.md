@@ -3,7 +3,7 @@
 
 ##### Aktions ID
 
-`pWBB4_ACTION_WBBCHECKPASSWORD` oder `4`
+`pWBB4_ACTION_WBBCHECKPASSWORD` oder `4`.
 
 ##### Parameter
 
