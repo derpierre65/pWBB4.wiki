@@ -11,8 +11,6 @@
 
 ##### Rückgabe
 
-
-
 |Status|Response|Beschreibung
 |---|---|---|
 |1|E-Mail Adresse|Adresse ist gültig.
