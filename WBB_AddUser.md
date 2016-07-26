@@ -18,46 +18,42 @@
 |Status|Response|Beschreibung
 |---|---|---|
 |1|UserID|Die UserID vom neuen User.
-|-1|null|Der Benutzername ist ungültig.
-|-2|null|Der Benutzername ist bereits vergeben.
-|-3|null|Das Passwort ist nicht sicher genug.
-|-4|null|Die E-Mail Adresse ist ungültig.
-|-5|null|Die E-Mail Adresse ist bereits vergeben.
+|-1|Username[]|Der Benutzername ist ungültig.
+|-2|Username|Der Benutzername ist bereits vergeben.
+|-3|Password[]|Das Passwort ist nicht sicher genug.
+|-4|Email[]|Die E-Mail Adresse ist ungültig.
+|-5|Email[]|Die E-Mail Adresse ist bereits vergeben.
 
 ```pwn
 WBB_AddUser("derpierre65", "1337", "admin@derpierre65.de", playerid, 1);
 
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
-	if ( action == pWBB4_ACTION_WBBADDUSER )
-	{
-	    if ( status == 1 )
-		{
-		    printf("Der User wurde erfolgreich erstellt! UserID = %d", strval(response));
-	    }
-		else if ( status == -1 )
-		{
-			print("Der Benutzername ist ungültig.");
-		}
-		else if ( status == -2 )
-		{
-			print("Der Benutzername ist bereits vergeben.");
-		}
-		else if ( status == -3 )
-		{
-			print("Das Passwort ist nicht sicher genug.");
-		}
-		else if ( status == -4 ) {
-			print("Die E-Mail Adresse ist ungültig.");
-		}
-		else if ( status == -5 ) {
-			print("Die E-Mail Adresse ist bereits vergeben.");
-		}
-	}
-	return 1;
+        if ( action == pWBB4_ACTION_WBBADDUSER )
+        {
+            if ( status == 1 )
+			{
+			        printf("Der User wurde erfolgreich erstellt! UserID = %d", strval(response));
+            }
+			else if ( status == -1 )
+			{
+					printf("Der Benutzername '%s' ist ungültig.", response);
+			}
+			else if ( status == -2 )
+			{
+					printf("Der Benutzername '%s' ist bereits vergeben.", response);
+			}
+			else if ( status == -3 )
+			{
+					printf("Das Passwort '%s' ist nicht sicher genug.", response);
+			}
+			else if ( status == -4 ) {
+					print("Die E-Mail Adresse '%s' ist ungültig.", response);
+			}
+			else if ( status == -5 ) {
+					print("Die E-Mail Adresse '%s' ist bereits vergeben.", response);
+			}
+        }
+        return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[WBB_CheckPassword]]: Überprüft das Passwort mit der ID von einem WBB4 Benutzer.
