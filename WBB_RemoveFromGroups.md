@@ -3,7 +3,7 @@
 
 ##### Aktions ID
 
-`pWBB4_ACTION_WBBREMOVEFROMGROUPS` oder `6`
+`pWBB4_ACTION_WBBREMOVEFROMGROUPS` oder `6`.
 
 ##### Parameter
 
@@ -23,6 +23,8 @@
 |1|null|Der Benutzer wurde aus den Gruppen entfernt.
 |-1|null|Ein Benutzer mit dieser UserID existiert nicht.
 |-2|null|Es ist ein Fehler aufgetreten.
+
+##### Beispiel
 
 ```pwn
 WBB_RemoveFromGroups(1, "1,2,3", playerid, 1);
