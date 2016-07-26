@@ -3,7 +3,7 @@
 
 ##### Parameter:
 
-`WBB_AddUser(Username[], Password[], Email[], playerid = -1, index = 0, callback[] = "WBB_AddUserCallback")`
+`WBB_AddUser(Username[], Password[], Email[], playerid = -1, index = 0)`
 
 |Parameter|Beschreibung
 |-------------|:--
@@ -12,40 +12,49 @@
 |Email[]|E-Mail vom Benutzer.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
-|callback[]|(optional) Die Funktion die aufgerufen werden soll.
 
 ##### Rückgabe:
 
-|Rückgabe|Beschreibung
-|-------------|:--
-|Index UserID|Die Aktion wurde erfolgreich ausgeführt (hier wird die UserID mit gegeben).
-|Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -2|Der Benutzername ist ungültig oder bereits vergeben.
-|Index -5|Die E-Mail Adresse ist ungültig oder bereits vergeben.
+|Status|Response|Beschreibung
+|---|---|---|
+|1|UserID|Die UserID vom neuen User.
+|-1|null|Der Benutzername ist ungültig.
+|-2|null|Der Benutzername ist bereits vergeben.
+|-3|null|Das Passwort ist nicht sicher genug.
+|-4|null|Die E-Mail Adresse ist ungültig.
+|-5|null|Die E-Mail Adresse ist bereits vergeben.
 
 ```pwn
 WBB_AddUser("derpierre65", "1337", "admin@derpierre65.de", playerid, 1);
 
-forward WBB_AddUserCallback(playerid, response, data[]);
-public WBB_AddUserCallback(playerid, response, data[])
-{
-	if ( response == 200 )
+forward pWBB4_Callback(action, index, playerid, status, response[]);
+public pWBB4_Callback(action, index, playerid, status, response[]) {
+	if ( action == pWBB4_ACTION_WBBADDUSER )
 	{
-		new index, status;
-		if ( !sscanf(data, "dd", index, status) )
+	    if ( status == 1 )
 		{
-			if ( status > 0 )
-			{
-				print("WBB Benutzer erfolgreich erstellt!");
-				printf("UserID: %d", status);
-				printf("Index: %d", index);
-			}
-			else
-			{
-				print("WBB_AddUser fehlgeschlagen!");
-			}
+		    printf("Der User wurde erfolgreich erstellt! UserID = %d", strval(response));
+	    }
+		else if ( status == -1 )
+		{
+			print("Der Benutzername ist ungültig.");
+		}
+		else if ( status == -2 )
+		{
+			print("Der Benutzername ist bereits vergeben.");
+		}
+		else if ( status == -3 )
+		{
+			print("Das Passwort ist nicht sicher genug.");
+		}
+		else if ( status == -4 ) {
+			print("Die E-Mail Adresse ist ungültig.");
+		}
+		else if ( status == -5 ) {
+			print("Die E-Mail Adresse ist bereits vergeben.");
 		}
 	}
+	return 1;
 }
 ```
 
