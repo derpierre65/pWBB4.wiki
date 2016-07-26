@@ -54,10 +54,10 @@ public pWBB4_Callback(action, index, playerid, status, response[]) {
 					printf("Das Passwort '%s' ist nicht sicher genug.", response);
 			}
 			else if ( status == -4 ) {
-					print("Die E-Mail Adresse '%s' ist ungültig.", response);
+					printf("Die E-Mail Adresse '%s' ist ungültig.", response);
 			}
 			else if ( status == -5 ) {
-					print("Die E-Mail Adresse '%s' ist bereits vergeben.", response);
+					printf("Die E-Mail Adresse '%s' ist bereits vergeben.", response);
 			}
         }
         return 1;
