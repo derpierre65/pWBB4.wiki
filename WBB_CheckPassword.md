@@ -3,7 +3,7 @@
 
 ##### Parameter:
 
-`WBB_CheckPassword(UserID, Password[], playerid = -1, index = 0, callback[] = "WBB_CheckPasswordCallback")`
+`WBB_CheckPassword(UserID, Password[], playerid = -1, index = 0)`
 
 |Parameter|Beschreibung
 |-------------|:--
@@ -11,43 +11,35 @@
 |Password[]|Das Passwort welches überprüft werden soll.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
-|callback[]|(optional) Die Funktion die aufgerufen werden soll.
 
 ##### Rückgabe:
 
-|Rückgabe|Beschreibung
-|-------------|:--
-|Index 1|Die Aktion wurde erfolgreich ausgeführt.
-|Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -10|Ein Benutzer mit diesen Angaben wurde nicht gefunden.
+|Status|Response|Beschreibung
+|---|---|---
+|1|null|Die Aktion wurde erfolgreich ausgeführt.
+|-1|null|Ein Benutzer mit dieser UserID existiert nicht.
+|-2|null|Das Passwort ist falsch.
 
 ```pwn
 WBB_CheckPassword(1, "1337", playerid, 2);
 
-forward WBB_CheckPasswordCallback(playerid, response, data[]);
-public WBB_CheckPasswordCallback(playerid, response, data[])
-{
-	if ( response == 200 )
-	{
-		new index, status;
-		if ( !sscanf(data, "dd", index, status) )
+forward pWBB4_Callback(action, index, playerid, status, response[]);
+public pWBB4_Callback(action, index, playerid, status, response[]) {
+	if ( action == pWBB4_ACTION_CHECKPASSWORD )
+    {
+		if ( status == 1 )
 		{
-			if ( index == 2 )
-			{
-				if ( status == 1 )
-				{
-					SendClientMessage(playerid, -1, "Dein Passwort ist gültig.");
-				}
-				else
-				{
-					SendClientMessage(playerid, -1, "Dein Passwort ist falsch.");
-				}
-			}
+		    print("Das Passwort ist richtig!");
 		}
-	}
+		else if ( status == -1 )
+		{
+		    print("Benutzer mit dieser UserID existiert nicht :(");
+		}
+		else if ( status == -2 )
+		{
+		    print("Das Passwort ist falsch!");
+		}
+    }
+    return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[WBB_AddUser]]: Fügt ein neuen WBB4 Benutzer hinzu.
