@@ -3,53 +3,40 @@
 
 ##### Parameter:
 
-`WBB_AddToGroups(UserID, GroupIDs[], playerid = -1, index = 0, callback[] = "WBB_AddToGroupsCallback")`
+`WBB_AddToGroups(UserID, GroupIDs[], playerid = -1, index = 0)`
 
 |Parameter|Beschreibung
 |-------------|:--
 |UserID|ID vom WBB4 Benutzer.
-|GroupIDs[]|ID einer oder mehreren Gruppen die der Benutzer erhalten soll (ID,ID,ID oder ID).
+|GroupIDs[]|ID einer oder mehreren Gruppen die der Benutzer erhalten soll (mit Komma getrennt).
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
-|callback[]|(optional) Die Funktion die aufgerufen werden soll.
 
 ##### Rückgabe:
 
-|Rückgabe|Beschreibung
-|-------------|:--
-|Index 1|Die Aktion wurde erfolgreich ausgeführt.
-|Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und die Aktion konnte nicht ausgeführt werden.
-|Index -10|Ein Benutzer mit diesen Angaben existiert nicht.
+|Status|Response|Beschreibung
+|---|---|---
+|1|null|Der Benutzer wurde zu den Gruppen hinzugefügt.
+|-1|null|Ein Benutzer mit dieser UserID existiert nicht.
+|-2|null|Es ist ein Fehler aufgetreten.
 
 ```pwn
 WBB_AddToGroups(1, "1,2,3", playerid, 1);
 WBB_AddToGroups(1, "1", playerid, 2);
 
-forward WBB_AddToGroupsCallback(playerid, response, data[]);
-public WBB_AddToGroupsCallback(playerid, response, data[])
-{
-	if ( response == 200 )
+forward pWBB4_Callback(action, index, playerid, status, response[]);
+public pWBB4_Callback(action, index, playerid, status, response[]) {
+	if ( action == pWBB4_ACTION_WBBADDTOGROUPS )
 	{
-		new index, status;
-		if ( !sscanf(data, "dd", index, status) )
-		{
-			if ( status == 1 )
-			{
-				if ( index == 1 )
-				{
-					print("Der Benutzer wurde den Gruppen 1, 2 und 3 hinzugefügt");
-				}
-				else
-				{
-					print("Der Benutzer wurde der Gruppe 1 hinzugefügt.");
-				}
-			}
-		}
+	    if ( status == 1 )
+	    {
+	        print("Gruppen erhalten!");
+	    }
+	    else
+	    {
+	        print("Leider ist ein Fehler aufgetreten :(");
+	    }
 	}
+	return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[WBB_RemoveFromGroups]]: Entfernt einen Benutzer aus einer oder mehreren WBB4 Gruppen.
