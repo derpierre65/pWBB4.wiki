@@ -1,7 +1,11 @@
-##### Beschreibung:
+##### Beschreibung
 `WBB_CheckPassword` überprüft ob das Passwort von einem Benutzer richtig ist.
 
-##### Parameter:
+##### Aktions ID
+
+`pWBB4_ACTION_WBBCHECKPASSWORD` oder `4`
+
+##### Parameter
 
 `WBB_CheckPassword(UserID, Password[], playerid = -1, index = 0)`
 
@@ -12,13 +16,15 @@
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
 
-##### Rückgabe:
+##### Rückgabe
 
 |Status|Response|Beschreibung
 |---|---|---
 |1|null|Die Aktion wurde erfolgreich ausgeführt.
 |-1|null|Ein Benutzer mit dieser UserID existiert nicht.
 |-2|null|Das Passwort ist falsch.
+
+##### Beispiel
 
 ```pwn
 WBB_CheckPassword(1, "1337", playerid, 2);
