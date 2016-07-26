@@ -1,59 +1,45 @@
-##### Beschreibung:
-`WBB_EnableUserID` aktiviert ein Benutzer über die Benutzer ID.
+##### Beschreibung
+`WBB_EnableUserID` aktiviert einen Benutzer über die Benutzer ID.
 
-##### Parameter:
+##### Aktions ID
 
-`WBB_EnableUserID(UserID, playerid = -1, index = 0, callback[] = "WBB_EnableUserIDCallback")`
+`pWBB4_ACTION_WBBENABLEUSERID` oder `12`.
+
+##### Parameter
+
+`WBB_EnableUserID(UserID, playerid = -1, index = 0)`
 
 |Parameter|Beschreibung
 |-------------|:--
-|UserID|Die ID vom WBB4 Benutzer.
-|playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
+|UserID|ID vom WBB4 Benutzer.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
-|callback[]|(optional) Die Funktion die aufgerufen werden soll.
 
-##### Rückgabe:
+##### Rückgabe
 
-|Rückgabe|Beschreibung
-|-------------|:--
-|Index 1|Die Aktion wurde erfolgreich ausgeführt.
-|Index -1|Parameter fehlen oder sind nicht gültig.
-|Index -4|Es ist ein Fehler aufgetreten und die Aktion konnte nicht ausgeführt werden.
-|Index -10|Ein Benutzer mit diesen Angaben existiert nicht.
+|Status|Response|Beschreibung
+|---|---|---
+|1|null|Der Benutzer wurde aktiviert.
+|-1|null|Der Benutzer existiert nicht.
+|-2|null|Es ist ein Fehler aufgetreten.
+
+##### Beispiel
 
 ```pwn
-WBB_EnableUserID(1, playerid, 1);
+WBB_EnableUserID("derpierre65", playerid, 1);
 
-forward WBB_EnableUserIDCallback(playerid, response, data[]);
-public WBB_EnableUserIDCallback(playerid, response, data[])
-{
-	if ( response == 200 )
+forward pWBB4_Callback(action, index, playerid, status, response[]);
+public pWBB4_Callback(action, index, playerid, status, response[]) {
+	if ( action == pWBB4_ACTION_WBBBENABLEUSERID )
 	{
-		new index, status;
-		if ( !sscanf(data, "dd", index, status) )
+	    if ( status == 1 )
+	    {
+		    printf("Aktiviert!");
+	    }
+	    else
 		{
-			if ( status == 1 )
-			{
-				if ( index == 1 )
-				{
-					SendClientMessage(playerid, -1, "Benutzer wurde aktiviert.");
-				}
-			}
-		}
+		    printf("Upps: %d!", status);
+	    }
 	}
+	return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[WBB_EnableUsername]]: Aktiviert ein Benutzer über den Benutzernamen.<br />
-[[WBB_EnableSignatureUsername]]: Aktiviert die Signatur eines Benutzers über den Benutzernamen.<br />
-[[WBB_EnableSignatureUserID]]: Aktiviert die Signatur eines Benutzers über die Benutzer ID.<br />
-[[WBB_EnableAvatarUsername]]: Aktiviert den Avatar eines Benutzers über den Benutzernamen.<br />
-[[WBB_EnableAvatarUserID]]: Aktiviert den Avatar eines Benutzers über die Benutzer ID.<br />
-[[WBB_DisableUsername]]: Deaktiviert ein Benutzer über die Benutzer ID.<br />
-[[WBB_DisableUserID]]: Deaktiviert ein Benutzer über den Benutzernamen.<br />
-[[WBB_DisableSignatureUsername]]: Deaktiviert die Signatur eines Benutzers über den Benutzernamen.<br />
-[[WBB_DisableSignatureUserID]]: Deaktiviert die Signatur eines Benutzers über die Benutzer ID.<br />
-[[WBB_DisableAvatarUsername]]: Deaktiviert den Avatar eines Benutzers über den Benutzernamen.<br />
-[[WBB_DisableAvatarUserID]]: Deaktiviert den Avatar eines Benutzers über die Benutzer ID.
