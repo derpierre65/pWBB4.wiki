@@ -1,5 +1,9 @@
 ##### Beschreibung
-`PHP_CheckEmail` überprüft ob die E-Mail Adresse gültig ist.
+`PHP_CheckEmail` überprüft ob eine E-Mail Adresse gültig ist.
+
+##### Aktions ID
+
+`pWBB4_ACTION_PHPCHECKEMAIL` oder `2`
 
 ##### Parameter
 
@@ -15,6 +19,8 @@
 |---|---|---|
 |1|E-Mail Adresse|Adresse ist gültig.
 |0|E-Mail Adresse|Adresse ist ungültig.
+
+##### Beispiel
 
 ```pwn
 PHP_CheckEmail("hallo@test.de");
