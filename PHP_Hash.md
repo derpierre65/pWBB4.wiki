@@ -37,7 +37,3 @@ public pWBB4_Callback(action, index, playerid, status, response[])
 	return 1;
 }
 ```
-
-### Verwandte Funktionen
-
-[[PHP_CheckEmail]]: Überprüft ob die E-Mail Adresse gültig ist.
