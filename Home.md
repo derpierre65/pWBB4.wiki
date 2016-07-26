@@ -1,14 +1,18 @@
 Diese Include basiert auf einen HTTP Request.
-Es wird nichts weiteres benötigt, allerdings kann eine Benutzung von `sscanf` von Vorteil sein, alle Beispiele im Wiki verwenden `sscanf`.
-Alle Funktionen sind hier im Wiki aufgelistet und genau dokumentiert.
+Für diese Include Datei wird `sscanf` benötigt.
+Alle Funktionen sind hier im Wiki aufgelistet, dokumentiert und haben Beispiele.
 
 
 Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation wird für diesen Funktionsbereich nicht benötigt.
 
+##### Callback Funktionen
+
+[[pWBB4_Callback]]
+
 ##### PHP Funktionen
 
 [[PHP_Hash]]<br />
-[[PHP_Email]]
+[[PHP_CheckEmail]]
 
 ##### WBB4 Funktionen
 [[WBB_AddUser]]<br />
@@ -21,13 +25,15 @@ Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation
 [[WBB_UnBanUserID]]<br />
 [[WBB_EnableUsername]]<br />
 [[WBB_EnableUserID]]<br />
-[[WBB_EnableSignatureUsername]]<br />
-[[WBB_EnableSignatureUserID]]<br />
-[[WBB_EnableAvatarUsername]]<br />
-[[WBB_EnableAvatarUserID]]<br />
 [[WBB_DisableUsername]]<br />
 [[WBB_DisableUserID]]<br />
-[[WBB_DisableSignatureUsername]]<br />
-[[WBB_DisableSignatureUserID]]<br />
-[[WBB_DisableAvatarUsername]]<br />
-[[WBB_DisableAvatarUserID]]<br />
+
+##### Rückgabe Werte für alle Funktionen
+
+Es gibt Rückgabe Werte die für alle Funktionen existieren, einige davon können nur auftreten wenn die Include Datei geändert wird.
+
+|Status|Response|Beschreibung
+|---|---|---|
+|400|null|Der HTTP Request ist ungültig oder Parameter fehlen.
+|403|null|Der Security Key oder die Remote Adresse ist ungültig.
+|406|null|Die Aktion wird nicht akzeptiert.
