@@ -29,7 +29,7 @@ WBB_EnableUserID(1337, playerid, 1);
 
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
-	if ( action == pWBB4_ACTION_WBBBENABLEUSERID )
+	if ( action == pWBB4_ACTION_WBBENABLEUSERID )
 	{
 	    if ( status == 1 )
 	    {
