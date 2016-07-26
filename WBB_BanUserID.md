@@ -3,7 +3,7 @@
 
 ##### Aktions ID
 
-`pWBB4_ACTION_WBBBANUSERID` oder `8`
+`pWBB4_ACTION_WBBBANUSERID` oder `8`.
 
 ##### Parameter
 
