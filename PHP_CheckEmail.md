@@ -22,17 +22,18 @@ PHP_CheckEmail("hallo");
 
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
-    if ( action == pWBB4_ACTION_PHPCHECKEMAIL )
-    {
-        if ( status == 1 )
-	{
-            printf("Email %s ist gültig :)", response);
-        }
-        else
+        if ( action == pWBB4_ACTION_PHPCHECKEMAIL )
         {
-            printf("Email %s ist ungültig :(", response);
+                if ( status == 1 )
+                {
+                        printf("Email %s ist gültig :)", response);
+                }
+                else
+                {
+                        printf("Email %s ist ungültig :(", response);
+                }
         }
-    }
+        return 1;
 }
 ```
 
