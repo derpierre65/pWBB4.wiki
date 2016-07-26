@@ -25,7 +25,7 @@
 ##### Beispiel
 
 ```pwn
-WBB_EnableUserID("derpierre65", playerid, 1);
+WBB_EnableUserID(1337, playerid, 1);
 
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
