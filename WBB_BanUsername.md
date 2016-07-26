@@ -12,8 +12,8 @@
 |Parameter|Beschreibung
 |-------------|:--
 |Username[]|Name des WBB4 Benutzers.
-|Reason[]|Der Grund der Sperrung.
-|BanTime|Die Zeit der Sperrung in Sekunden.
+|Reason[]|(optional) Der Grund der Sperrung.
+|BanTime|(optional) Die Zeit der Sperrung in Sekunden.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
 
