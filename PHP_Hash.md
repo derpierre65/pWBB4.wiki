@@ -3,7 +3,7 @@
 
 ##### Aktions ID
 
-`pWBB4_ACTION_PHPHASH` oder `1`
+`pWBB4_ACTION_PHPHASH` oder `1`.
 
 ##### Parameter
 
