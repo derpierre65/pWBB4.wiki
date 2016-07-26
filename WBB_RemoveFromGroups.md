@@ -25,8 +25,8 @@
 |-2|null|Es ist ein Fehler aufgetreten.
 
 ```pwn
-WBB_AddToGroups(1, "1,2,3", playerid, 1);
-WBB_AddToGroups(1, "1", playerid, 2);
+WBB_RemoveFromGroups(1, "1,2,3", playerid, 1);
+WBB_RemoveFromGroups(1, "1", playerid, 2);
 
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
