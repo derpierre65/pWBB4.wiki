@@ -1,6 +1,10 @@
 ##### Beschreibung
 `PHP_Hash` führt den PHP Befehl [hash](http://php.net/manual/de/function.hash.php) aus.
 
+##### Aktions ID
+
+`pWBB4_ACTION_PHPHASH` oder `1`
+
 ##### Parameter
 
 `PHP_Hash(String[], Algo[], playerid = -1, index = 0)`
@@ -16,6 +20,8 @@
 |---|---|---|
 |1|Hash|Der Hash vom String.
 |0|null|Der Algorithmus ist ungültig.
+
+##### Beispiel
 
 ```pwn
 PHP_Hash("1337", "sha256");
