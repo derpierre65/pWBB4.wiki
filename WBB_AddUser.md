@@ -23,7 +23,7 @@
 |---|---|---|
 |1|UserID|Die UserID vom neuen User.
 |-1|Username[]|Der Benutzername ist ungültig.
-|-2|Username|Der Benutzername ist bereits vergeben.
+|-2|Username[]|Der Benutzername ist bereits vergeben.
 |-3|Password[]|Das Passwort ist nicht sicher genug.
 |-4|Email[]|Die E-Mail Adresse ist ungültig.
 |-5|Email[]|Die E-Mail Adresse ist bereits vergeben.
