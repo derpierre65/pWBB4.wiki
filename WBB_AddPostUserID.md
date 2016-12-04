@@ -11,7 +11,7 @@
 
 |Parameter|Beschreibung
 |-------------|:--
-|Username[]|Benutzername vom WBB4 Benutzer.
+|UserID|ID vom WBB4 Benutzer.
 |ThreadID|ID vom Thread in dem der Beitrag erstellt werden soll.
 |Subject[]|Titel vom Post.
 |Message[]|Inhalt vom Post.
@@ -52,7 +52,7 @@ public pWBB4_Callback(action, index, playerid, status, response[]) {
             }
 			else if ( status == -1 )
 			{
-					printf("Die BenutzerID '%d' wurde nicht gefunden.", strval(response));
+					printf("Die Benutzer ID '%d' wurde nicht gefunden.", strval(response));
 			}
 			else if ( status == -2 )
 			{
