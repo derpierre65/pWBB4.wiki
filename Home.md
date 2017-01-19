@@ -25,6 +25,8 @@ Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation
 [[WBB_UnbanUserID]]<br />
 [[WBB_EnableUsername]]<br />
 [[WBB_EnableUserID]]<br />
+[[WBB_AddPost]]<br />
+[[WBB_AddPostUserID]]<br />
 [[WBB_DisableUsername]]<br />
 [[WBB_DisableUserID]]<br />
 [[WBB_GetUserID]]<br />
