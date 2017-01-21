@@ -9,6 +9,10 @@ Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation
 
 [[pWBB4_Callback]]
 
+##### Andere Funktionen
+
+[[pWBB4_CheckUpdate]]<br />
+
 ##### PHP Funktionen
 
 [[PHP_Hash]]<br />
@@ -29,7 +33,7 @@ Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation
 [[WBB_AddPostUserID]]<br />
 [[WBB_DisableUsername]]<br />
 [[WBB_DisableUserID]]<br />
-[[WBB_GetUserID]]<br />
+[[WBB_GetUserID]]
 
 ##### Rückgabe Werte für alle Funktionen
 
