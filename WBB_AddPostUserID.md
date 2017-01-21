@@ -1,3 +1,9 @@
+<table><tbody><tr><td valign="middle" align="center">
+<p> </p><strong>Wichtiger Hinweis</strong><p> </p>
+</td><td align="center"><p> </p>
+Diese Funktion wurde in <strong>pWBB 0.3</strong> hinzugefügt und funktioniert in früheren Versionen nicht.
+<p> </p></td></tr></tbody></table>
+
 ##### Beschreibung
 `WBB_AddPostUserID` erstellt ein Beitrag in einem Thread, der Ersteller ist eine UserID.
 
