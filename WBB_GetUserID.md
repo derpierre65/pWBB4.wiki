@@ -1,3 +1,9 @@
+<table><tbody><tr><td valign="middle" align="center">
+<p> </p><strong>Wichtiger Hinweis</strong><p> </p>
+</td><td align="center"><p> </p>
+Diese Funktion wurde in <strong>pWBB4 0.2</strong> hinzugefügt und funktioniert in früheren Versionen nicht.
+<p> </p></td></tr></tbody></table>
+
 ##### Beschreibung
 `WBB_GetUserID` gibt die Benutzer ID von einem WBB4 Benutzernamen zurück.
 
