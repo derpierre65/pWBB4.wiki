@@ -2,7 +2,7 @@
 <p> </p><strong>Wichtiger Hinweis</strong><p> </p>
 </td><td align="center"><p> </p>
 Diese Funktion wurde in <strong>pWBB4 0.5</strong> hinzugefügt und funktioniert in früheren Versionen nicht.<br />
-Diese Funktion funktioniert nur mit WSF 5, zur WBB 4 Funktion: [[WBB_AddPost]].
+Diese Funktion funktioniert nur mit WSF 5, WBB 4 Funktion: [[WBB_AddPost]].
 <p> </p></td></tr></tbody></table>
 
 ##### Beschreibung
