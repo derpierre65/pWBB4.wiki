@@ -33,7 +33,9 @@ Die Include unterstützt außerdem einige PHP Funktionen, eine WBB4 Installation
 [[WBB_AddPostUserID]] (Funktion für WSF 5: [[WBB_AddPostUserID (WSF)]])<br />
 [[WBB_DisableUsername]]<br />
 [[WBB_DisableUserID]]<br />
-[[WBB_GetUserID]]
+[[WBB_GetUserID]]<br />
+[[WBB_IsBannedUserID]]<br />
+[[WBB_IsBannedUsername]]
 
 ##### Rückgabe Werte für alle Funktionen
 
