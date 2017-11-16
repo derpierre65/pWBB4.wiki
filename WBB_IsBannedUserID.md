@@ -41,6 +41,10 @@ public pWBB4_Callback(action, index, playerid, status, response[]) {
 		{
 			printf("Der Nutzer ist gebannt, Grund: %s", response);
 		}
+		else if ( status == 0 )
+		{
+			printf("Benutzer ist nicht gebannt.");
+		}
 		else if ( status == -1 )
 		{
 			printf("Benutzer mit ID '%d' nicht gefunden.", response);
