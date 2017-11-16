@@ -17,7 +17,7 @@ Diese Funktion wurde in <strong>pWBB4 0.6</strong> hinzugefügt und funktioniert
 
 |Parameter|Beschreibung
 |-------------|:--
-|UsernID|ID vom Benutzer.
+|UserID|ID vom Benutzer.
 |playerid|(optional) Die Spielerid wird dem Funktionsaufruf mitgegeben.
 |index|(optional) Der Index wird dem Funktionsaufruf mitgegeben.
 
@@ -47,7 +47,7 @@ public pWBB4_Callback(action, index, playerid, status, response[]) {
 		}
 		else if ( status == -1 )
 		{
-			printf("Benutzer mit ID '%d' nicht gefunden.", response);
+			printf("Benutzer mit der ID '%s' nicht gefunden.", response);
 		}
         }
 	return 1;
