@@ -22,7 +22,7 @@
 |---|---|---
 |1|null|Der Benutzer wurde zu den Gruppen hinzugefügt.
 |-1|null|Ein Benutzer mit dieser UserID existiert nicht.
-|-2|null|Es ist ein Fehler aufgetreten.
+|-2|null|Der Benutzer ist bereits in allen angegebenen Gruppen.
 
 ##### Beispiel
 
