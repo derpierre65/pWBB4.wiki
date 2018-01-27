@@ -22,7 +22,8 @@
 |---|---|---
 |1|null|Der Benutzer wurde aus den Gruppen entfernt.
 |-1|null|Ein Benutzer mit dieser UserID existiert nicht.
-|-2|null|Es ist ein Fehler aufgetreten.
+|-2|null|Der Benutzer befindet sich nicht mehr in den angegebenen Gruppen.
+|-3|null|Es ist ein Fehler vom WCF aufgetreten.
 
 ##### Beispiel
 
