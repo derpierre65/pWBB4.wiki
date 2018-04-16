@@ -31,7 +31,7 @@
 ##### Beispiel
 
 ```pwn
-WBB_AddUser("derpierre65", "1337", "admin@derpierre65.de", playerid, 1);
+WBB_AddUser("derpierre65", "1337", "info@derpierre65.de", playerid, 1);
 
 forward pWBB4_Callback(action, index, playerid, status, response[]);
 public pWBB4_Callback(action, index, playerid, status, response[]) {
